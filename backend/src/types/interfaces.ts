@@ -1,4 +1,4 @@
-import type { AssetStatusValue, BorrowStatusValue, MaintenanceTypeValue, ReturnConditionValue, UserRole } from "./enums.ts";
+import type { AssetStatusValue, BorrowStatusValue, FaultStatusValue, FaultUrgencyValue, MaintenanceTypeValue, ReturnConditionValue, UserRole } from "./enums.ts";
 
 export type User = {
   id: string;
@@ -54,6 +54,13 @@ export type MaintenanceRecord = {
   cost: number;
   maintainerId: string;
   result: "Pass" | "Fail" | "NeedsFollowUp";
+  reporterId?: string;
+  faultStatus?: FaultStatusValue;
+  faultUrgency?: FaultUrgencyValue;
+  reportedAt?: string;
+  assignedTo?: string;
+  resolvedAt?: string;
+  phenomenon?: string;
 };
 
 export type Reservation = {

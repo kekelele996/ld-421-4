@@ -73,7 +73,10 @@ export const borrowRecords: BorrowRecord[] = [
 
 export const maintenanceRecords: MaintenanceRecord[] = [
   { id: "mt-001", equipmentId: "eq-hplc-01", type: MaintenanceType.Calibration, content: "流量准确性校准，替换密封圈", maintenanceDate: "2026-05-22", nextMaintenanceDate: "2026-08-22", cost: 3600, maintainerId: "u-manager", result: "Pass" },
-  { id: "mt-002", equipmentId: "eq-sterile-03", type: MaintenanceType.Corrective, content: "压力阀异常，等待供应商二次检测", maintenanceDate: "2026-06-09", nextMaintenanceDate: "2026-06-15", cost: 1200, maintainerId: "u-manager", result: "NeedsFollowUp" }
+  { id: "mt-002", equipmentId: "eq-sterile-03", type: MaintenanceType.Corrective, content: "压力阀异常，等待供应商二次检测", maintenanceDate: "2026-06-09", nextMaintenanceDate: "2026-06-15", cost: 1200, maintainerId: "u-manager", result: "NeedsFollowUp" },
+  { id: "ft-001", equipmentId: "eq-micro-02", type: MaintenanceType.FaultRepair, content: "荧光光源不亮，无法进行荧光成像", phenomenon: "荧光光源不亮，无法进行荧光成像", maintenanceDate: "2026-06-12", nextMaintenanceDate: "2026-07-12", cost: 0, maintainerId: "", result: "NeedsFollowUp", reporterId: "u-student", faultStatus: "Pending", faultUrgency: "High", reportedAt: "2026-06-12T14:30:00+08:00" },
+  { id: "ft-002", equipmentId: "eq-hplc-01", type: MaintenanceType.FaultRepair, content: "柱温箱温度波动±5℃，影响分离效果", phenomenon: "柱温箱温度波动±5℃，影响分离效果", maintenanceDate: "2026-06-10", nextMaintenanceDate: "2026-07-10", cost: 800, maintainerId: "u-researcher", result: "NeedsFollowUp", reporterId: "u-researcher", faultStatus: "InProgress", faultUrgency: "Critical", reportedAt: "2026-06-10T09:15:00+08:00", assignedTo: "u-researcher" },
+  { id: "ft-003", equipmentId: "eq-sterile-03", type: MaintenanceType.FaultRepair, content: "更换了密封圈和压力传感器，设备已恢复正常", phenomenon: "灭菌结束后无法自动泄压", maintenanceDate: "2026-06-05", nextMaintenanceDate: "2026-09-05", cost: 2500, maintainerId: "u-manager", result: "Pass", reporterId: "u-student", faultStatus: "Resolved", faultUrgency: "Medium", reportedAt: "2026-06-05T11:20:00+08:00", assignedTo: "u-manager", resolvedAt: "2026-06-08T16:45:00+08:00" }
 ];
 
 export const reservations: Reservation[] = [

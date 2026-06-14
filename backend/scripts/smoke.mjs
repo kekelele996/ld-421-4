@@ -51,6 +51,42 @@ const maintenance = maintenanceRoutes("POST", "/api/maintenance", query, manager
   content: "smoke maintenance"
 });
 assert.equal(maintenance.result, "Pass");
+
+const faultReport = maintenanceRoutes("POST", "/api/maintenance/faults", query, manager, {
+  equipmentId: equipment[1].id,
+  phenomenon: "烟雾测试故障，设备无法启动",
+  faultUrgency: "High"
+});
+assert.equal(faultReport.type, "FaultRepair");
+assert.equal(faultReport.faultStatus, "Pending");
+assert.equal(faultReport.faultUrgency, "High");
+assert.equal(faultReport.phenomenon, "烟雾测试故障，设备无法启动");
+
+const assignedFault = maintenanceRoutes("PATCH", `/api/maintenance/${faultReport.id}/assign`, query, manager, {
+  maintainerId: "u-researcher"
+});
+assert.equal(assignedFault.faultStatus, "Assigned");
+assert.equal(assignedFault.maintainerId, "u-researcher");
+
+const inProgressFault = maintenanceRoutes("PATCH", `/api/maintenance/${faultReport.id}/status`, query, manager, {
+  status: "InProgress"
+});
+assert.equal(inProgressFault.faultStatus, "InProgress");
+
+const resolvedFault = maintenanceRoutes("PATCH", `/api/maintenance/${faultReport.id}/resolve`, query, manager, {
+  content: "更换电源模块，设备已恢复正常",
+  cost: 1500,
+  result: "Pass"
+});
+assert.equal(resolvedFault.faultStatus, "Resolved");
+assert.equal(resolvedFault.cost, 1500);
+assert.equal(resolvedFault.result, "Pass");
+
+const maintenanceList = maintenanceRoutes("GET", "/api/maintenance", query, manager, {});
+assert.equal(maintenanceList.records.length >= 3, true);
+assert.equal(maintenanceList.stats.pendingFaults >= 0, true);
+assert.equal(maintenanceList.stats.resolvedFaults >= 1, true);
+
 assert.equal(auditLogs.length >= 5, true);
 
 console.log("ld-421 backend route smoke passed");
